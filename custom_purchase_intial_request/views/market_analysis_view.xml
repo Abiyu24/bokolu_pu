@@ -1,0 +1,180 @@
+<odoo>
+    <!-- Market Analysis Form View -->
+    <record id="view_market_analysis_form" model="ir.ui.view">
+        <field name="name">custom_market.analysis.form</field>
+        <field name="model">custom.market.analysis</field>
+        <field name="arch" type="xml">
+            <form string="Market Analysis">
+                <header>
+                    <button name="action_request" type="object" string="Request" class="btn-primary"
+                            groups="custom_purchase_intial_request.group_market_purchase_request_user"
+                            invisible="state != 'draft'"/>
+                    <button name="action_verify" type="object" string="Verify" class="btn-primary"
+                            groups="custom_purchase_intial_request.group_market_purchase_request_technical_manager"
+                            invisible="state != 'request'"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+
+                            invisible="state == 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+
+                            invisible="state == 'draft'"/>
+                    <button class="oe_stat_button btn-success" name="action_compute_winner" type="object"
+                            string="Mark Products"
+                            groups="custom_purchase_intial_request.group_market_purchase_request_user"
+                            invisible="state != 'verify'">
+                    </button>
+                    <button class="oe_stat_button btn-success" name="action_open_pr_wizard" type="object"
+                            string="Create Purchase Request"
+                            icon="fa-plus"
+                            groups="custom_purchase_intial_request.group_market_purchase_request_user"
+                            invisible="state != 'verify'"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+
+
+                    <div class="oe_button_box" name="button_box">
+                        <!--button class="oe_stat_button" name="action_view_purchase_requests" type="object"
+                                icon="fa-file-text-o"
+                                invisible="state != 'verify'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="purchase_request_count" widget="statinfo"
+                                           string="Purchase Request(s)"/>
+                                </span>
+                            </div>
+                        </button-->
+                        <button name="action_view_local_requests" type="object"
+                                class="oe_stat_button" icon="fa-building"
+                                invisible="state != 'verify'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                     <field string="Local Requests"
+                                            name="local_request_count"
+                                            widget="statinfo"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_foreign_requests"
+                                type="object" class="oe_stat_button"
+                                icon="fa-globe" invisible="state != 'verify'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                     <field string="Foreign Requests"
+                                            name="foreign_request_count"
+                                            widget="statinfo"/>
+                                </span>
+                            </div>
+
+
+                        </button>
+                        <button name="action_view_direct_requests"
+                                type="object" class="oe_stat_button"
+                                icon="fa-bolt" invisible="state != 'verify'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field string="Direct Requests"
+                                           name="direct_request_count"
+                                           widget="statinfo"/>
+                                </span>
+                            </div>
+
+                        </button>
+                    </div>
+
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="marketing_reference" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+
+                            <field name="requested_by"/>
+                            <field name="request_date"/>
+                        </group>
+                        <group>
+                            <field name="approved_by"/>
+                            <!--field name="purchase_request_id"/-->
+                        </group>
+                    </group>
+
+                    <field name="market_analysis_po_created" invisible="1"/>
+                    <field name="show_create_po_button" invisible="1"/>
+                    <!-- <field name="product_details" invisible="1"/>  -->
+                    <field name="winner_detail_ids" invisible="1"/>
+
+                    <notebook>
+                        <page string="Products">
+                            <field name="line_ids">
+                                <tree
+                                        decoration-success="winner == 'win'"
+                                        decoration-danger="winner == 'lost'"
+                                        editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="uom_id"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="vendor_id"/>
+                                    <field name="country_id"/>
+                                    <field name="created_by"/>
+                                    <field name="winner" invisible="winner"/>
+                                    <button name="action_accept" type="object" icon="fa-check" string="Accept"
+                                            invisible="winner"/>
+                                    <button name="action_refuse" type="object" icon="fa-times" string="Refuse"
+                                            invisible="winner"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Market Analysis Tree View -->
+    <record id="view_market_analysis_tree" model="ir.ui.view">
+        <field name="name">custom.market.analysis.tree</field>
+        <field name="model">custom.market.analysis</field>
+        <field name="arch" type="xml">
+            <tree string="Market Analysis">
+                <field name="marketing_reference"/>
+                <field name="requested_by"/>
+                <field name="approved_by"/>
+                <field name="request_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action to Open Market Analysis -->
+    <record id="action_market_analysis" model="ir.actions.act_window">
+        <field name="name">Market Analysis</field>
+        <field name="res_model">custom.market.analysis</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_market_analysis_tree"/>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Menu Item for Market Analysis -->
+
+    <menuitem id="menu_purchase_request_root"
+              name="Marketing Department Request "
+              parent="purchase.menu_purchase_root"
+              sequence="0"/>
+
+    <menuitem id="menu_market_analysis"
+              name="Request Form"
+              parent="menu_purchase_request_root"
+              sequence="1"
+              action="action_market_analysis"/>
+</odoo>

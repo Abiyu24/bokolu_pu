@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase Request Type Wizard Form View -->
+    <record id="view_purchase_request_type_wizard_form" model="ir.ui.view">
+        <field name="name">purchase.request.type.wizard.form</field>
+        <field name="model">purchase.request.type.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Purchase Request">
+                <sheet>
+                    <group>
+                        <group>
+                            <!--label for="purchase_request_type" string="Purchase Request Type"/-->
+                            <field name="purchase_request_type" widget="radio" required="1"/>
+                        </group>
+                        <group>
+                            <!--div class="o_form_label">
+                                Purchase Request Types Description:
+                            </div>
+                            <div>
+                                <span class="text-muted">
+                                    - Local Purchase Request: For domestic suppliers with RFQ process<br/>
+                                    - Foreign Purchase Request: For international suppliers with RFQ process<br/>
+                                    - Direct Purchase Request: For immediate purchase without RFQ
+                                </span>
+                            </div-->
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_create_purchase_request" string="Create" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for the wizard -->
+    <record id="action_purchase_request_type_wizard" model="ir.actions.act_window">
+        <field name="name">Select Purchase Request Type</field>
+        <field name="res_model">purchase.request.type.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

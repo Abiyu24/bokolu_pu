@@ -1,0 +1,118 @@
+<odoo>
+    <record id="view_purchase_request_initial_form" model="ir.ui.view">
+        <field name="name">purchase.request.initial.form</field>
+        <field name="model">purchase.request.initial</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Request">
+                <header>
+                    <button name="action_request" type="object" string="Request" class="btn-primary"
+                            groups="custom_purchase_intial_request.group_market_purchase_request_user"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_verify" type="object" string="Verify" class="btn-primary"
+                            groups="custom_purchase_intial_request.group_market_purchase_request_pm_manager"
+                            invisible="state != 'request'"/>
+
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-primary"
+                            invisible="state != 'request'"/>
+
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                            invisible="state != 'request'"/>
+
+                    <button class="oe_stat_button btn-primary" name="create_market_analysis" type="object" string="Create Market Analysis" 
+                            icon="fa-plus"  
+                            groups="custom_purchase_intial_request.group_market_purchase_request_ceo"
+                            invisible="state != 'verify'"/>
+
+                    
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">                        
+                      
+                        <button class="oe_stat_button" name="return_list" type="object"
+                                icon="fa-file-text-o"
+                                
+                                invisible="state != 'verify'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="market_analysis_count" widget="statinfo" string="  MAR(s)"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="reference" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="requested_by"/>
+                            <field name="approved_by" />
+                        </group>
+                        <group>
+                            <field name="request_date"/>
+                            <field name="purpose"/>
+                            <field name="reason_for_cancel"
+                                   invisible="state not in ('cancelled', 'verify')"/>
+                        </group>
+                    </group>
+
+                    <field name="market_analysis_created" invisible="1"/>
+                    <field name="show_create_market_analysis_button" invisible="1"/>
+
+                    <notebook>
+                        <page string="Products">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="uom_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_purchase_request_initial_tree" model="ir.ui.view">
+        <field name="name">purchase.request.initial.tree</field>
+        <field name="model">purchase.request.initial</field>
+        <field name="arch" type="xml">
+            <tree string="Purchase Requests Initial">
+                <field name="reference"/>
+                <field name="requested_by"/>
+                <field name="approved_by"/>
+                <field name="request_date"/>
+                <field name="state"/>
+                <field name="reason_for_cancel"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_purchase_request_initial" model="ir.actions.act_window">
+        <field name="name">Purchase Requests Initial</field>
+        <field name="res_model">purchase.request.initial</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_purchase_request_initial_tree"/>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_purchase_request_root"
+              name="Marketing Department Request "
+              parent="purchase.menu_procurement_management"
+              sequence="19"/>
+   
+   
+</odoo>

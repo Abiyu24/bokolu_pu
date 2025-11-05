@@ -1,0 +1,348 @@
+<odoo>
+    <!-- Form View for Market Analysis Payment Request -->
+    <record id="view_market_analysis_payment_request_form" model="ir.ui.view">
+        <field name="name">market_analysis.payment.request.form</field>
+        <field name="model">market_analysis.payment.request</field>
+        <field name="arch" type="xml">
+            <form string="Market Analysis Payment Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <!--button name="action_budget_approve" type="object" string="Budget Approved" class="btn-primary"
+                            groups="custom_purchase_order.group_local_purchase_request_finance_manager, custom_purchase_order.group_local_purchase_request_ceo"
+                            invisible="[('state', '!= ', 'approved')]"/-->
+                     <button name="action_budget_approve" type="object" string="Budget Approved" class="btn-primary"
+                            invisible="[('state', '!= ', 'approved')]"/>
+                    <!--button name="action_pm_approve" type="object" string="PM Approved" class="btn-primary"
+                            groups="custom_purchase_order.group_local_purchase_request_pm_manager, custom_purchase_order.group_local_purchase_request_ceo"
+
+                   invisible="[('state', '!= ', 'budget')]"/-->
+                     <button name="action_pm_approve" type="object" string="PM Approved" class="btn-primary"
+                   invisible="[('state', '!= ', 'budget')]"/>
+                    <!--button name="action_done" type="object" string="CEO Approved" class="btn-primary"
+                            groups="custom_purchase_order.group_local_purchase_request_ceo"
+                    invisible="[('state', '!= ', 'pmapproved')]"/-->
+                    <button name="action_done" type="object" string="CEO Approved" class="btn-primary"
+                    invisible="[('state', '!= ', 'pmapproved')]"/>
+                    <!--button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                            groups="custom_purchase_order.group_local_purchase_request_pm_manager, custom_purchase_order.group_local_purchase_request_ceo"
+                    invisible="[('state', '=', 'draft')]"/-->
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                    invisible="[('state', '=', 'draft')]"/>
+                     <!--button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                            groups="custom_purchase_order.group_local_purchase_request_pm_manager, custom_purchase_order.group_local_purchase_request_finance_manager, custom_purchase_order.group_local_purchase_request_ceo"
+                    invisible="[('state', '=', 'draft')]"/-->
+                     <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                    invisible="[('state', '=', 'draft')]"/>
+
+                    <!--button name="action_approve" type="object" string="PM Approve" class="btn-primary"
+                            invisible="state != 'submitted'"/>
+
+                    <button name="action_done" type="object" string="CEO Approved" class="btn-primary"
+                            invisible="state != 'approved'"/>
+
+                    <button name="action_budget_approve" type="object" string="Budget Approved" class="btn-primary"
+                            invisible="state != 'done'"/>
+
+                    <button name="action_paid" type="object" string="Request Payment" class="btn-primary"
+                            invisible="state != 'budget'"/>
+
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                            invisible="state != 'budget'"/>
+
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                            invisible="state != 'budget'"/-->
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="payment_reference" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="purchase_order_id" readonly="1"/>
+                            <field name="requested_by"/>
+                            <field name="request_department"/>
+                            <field name="cost_center"/>
+                            <field name="request_date"/>
+                        </group>
+                        <group>
+                            <field name="purpose"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group string="Pay To">
+                            <field name="vendor_id"/>
+                            <field name="payment_due_date"/>
+                        </group>
+                        <group string="Amount">
+                            <field name="payment_type"/>
+                            <field name="total_amount"/>
+                            <field name="exchange_rate"/>
+                            <field name="total_amount_etb"/>
+                            <field name="amount_in_word"/>
+                        </group>
+                        <group string="Budget Category">
+                            <field name="budgetary_position"/>
+                            <field name="budget_account"/>
+                            <field name="budget_rem_balance"/>
+                            <field name="show_exchange_rate" invisible="1"/>
+                            <field name="button_clicked" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Market Analysis Payment Request -->
+    <record id="view_market_analysis_payment_request_tree" model="ir.ui.view">
+        <field name="name">market_analysis.payment.request.tree</field>
+        <field name="model">market_analysis.payment.request</field>
+        <field name="arch" type="xml">
+            <tree string="Market Analysis Payment Requests">
+                <field name="payment_reference"/>
+                <field name="name"/>
+                <field name="vendor_id"/>
+                <field name="total_amount"/>
+                <field name="payment_due_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action to open Payment Requests -->
+    <record id="action_market_analysis_payment_request" model="ir.actions.act_window">
+        <field name="name">Payment Requests</field>
+        <field name="res_model">market_analysis.payment.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_market_analysis_payment_request_tree"/>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Menu Items -->
+
+
+    <!-- Payment Confirmation Wizard View -->
+    <record id="view_payment_confirmation_wizard" model="ir.ui.view">
+        <field name="name">market_analysis_payment.confirmation.wizard.form</field>
+        <field name="model">market_analysis_payment.confirmation.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div>
+                    <h3>Are you sure you want to approve this request?</h3>
+                </div>
+                <footer>
+                    <button string="OK" type="object" name="action_confirm_payment" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open Payment Confirmation Wizard -->
+    <record id="action_open_payment_confirmation_wizard" model="ir.actions.act_window">
+        <field name="name">Confirm Payment</field>
+        <field name="res_model">market_analysis_payment.confirmation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+     <menuitem id="menu_purchase_request_finance_root"
+              name="Approve Requests"
+              parent="account.menu_finance"/>
+
+    <menuitem id="menu_market_analysis_payment_request"
+              name="Payment Request"
+              parent="menu_purchase_request_root"
+              sequence="3"
+              action="action_market_analysis_payment_request"/>
+
+    <menuitem id="menu_payment_request_finance"
+              name="Payment Requests"
+              parent="menu_purchase_request_finance_root"
+              sequence="3"
+              action="action_market_analysis_payment_request"/>
+
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <odoo>
+    <record id="view_payment_confirmation_wizard" model="ir.ui.view">
+        <field name="name">market_analysis_payment.confirmation.wizard.form</field>
+        <field name="model">market_analysis_payment.confirmation.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div>
+                    <h3>Are you sure you want to approve this request? </h3>
+                </div>
+                <footer>
+                    <button string="OK" type="object" name="action_confirm_payment" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_payment_confirmation_wizard" model="ir.actions.act_window">
+        <field name="name">Confirm Payment</field>
+        <field name="res_model">market_analysis_payment.confirmation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_market_analysis_payment_request_form" model="ir.ui.view">
+        <field name="name">market_analysis.payment.request.form</field>
+        <field name="model">market_analysis.payment.request</field>
+        <field name="arch" type="xml">
+            <form string="Market Analysis Payment Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+
+                            invisible="state != 'draft'"/>
+
+
+                    <button name="action_approve" type="object" string="PM Approve" class="btn-primary"
+                            invisible="state != 'submitted'"/>
+
+
+
+                    <button name="action_done" type="object" string="CEO Approved" class="btn-primary"
+                            invisible="state != 'approved'"/>
+
+
+
+
+                    <button name="action_budget_approve" type="object" string="Budget Approved" class="btn-primary"
+                            invisible="state != 'done'"/>
+
+
+
+                    <button name="action_paid" type="object" string="Request Payment" class="btn-primary"
+                            invisible="state != 'budget'"/>
+
+
+
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                           invisible="state != 'budget'"/>
+
+
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                            invisible="state != 'budget'"/>
+
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="payment_reference" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="purchase_order_id" readonly="1"/>
+                            <field name="requested_by"/>
+                            <field name="request_department"/>
+                            <field name="cost_center"/>
+                            <field name="request_date"/>
+                        </group>
+                        <group>
+                            <field name="purpose"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group string="Pay To">
+                            <field name="vendor_id"/>
+                            <field name="payment_due_date"/>
+                        </group>
+                        <group string="Amount">
+                            <field name="payment_type"/>
+                            <field name="total_amount"/>
+                            <field name="exchange_rate" />
+                            <field name="total_amount_etb"/>
+                            <field name="amount_in_word"/>
+                        </group>
+                        <group string="Budget Category">
+                            <field name="budgetary_position"/>
+                            <field name="budget_account"/>
+                            <field name="budget_rem_balance"/>
+                            <field name="show_exchange_rate" invisible="1"/>
+                            <field name="button_clicked" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_market_analysis_payment_request_tree" model="ir.ui.view">
+        <field name="name">market_analysis.payment.request.tree</field>
+        <field name="model">market_analysis.payment.request</field>
+        <field name="arch" type="xml">
+            <tree string="Market Analysis Payment Requests">
+                <field name="payment_reference"/>
+                <field name="vendor_id"/>
+                <field name="total_amount"/>
+                <field name="request_date"/>
+                <field name="state"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+
+    <record id="action_market_analysis_payment_request" model="ir.actions.act_window">
+        <field name="name">Payment Requests</field>
+        <field name="res_model">market_analysis.payment.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_market_analysis_payment_request_tree"/>
+        <field name="context">{}</field>
+    </record>
+
+
+    <menuitem id="menu_purchase_request_finance_root"
+              name="Approve Requests"
+              parent="account.menu_finance"/>
+
+    <menuitem id="menu_market_analysis_payment_request"
+              name="Payment Request"
+              parent="menu_purchase_request_root"
+              sequence="4"
+              action="action_market_analysis_payment_request"/>
+
+    <menuitem id="menu_payment_request_finance"
+              name="Payment Requests"
+              parent="menu_purchase_request_finance_root"
+              sequence="3"
+              action="action_market_analysis_payment_request"/>
+
+
+
+
+
+
+</odoo> -->

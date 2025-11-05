@@ -1,0 +1,105 @@
+<odoo>
+    <!-- Actions for Local Purchase Orders -->
+    
+    <record id="view_purchase_type_form_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="purchase_type" readonly="1" />
+                <field name="market_analysis_request_id" invisible="context.get('purchase_type') != 'market_analysis'"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_form_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.custom.button</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <!--button name="custom_create_function"
+                        type="object"
+                        class="oe_stat_button"
+                        string="Payment Requests"
+                        icon="fa-money"
+                        invisible="state != 'purchase'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Payment Request</span>
+                    </div>
+                </button-->
+                <button name="action_view_create_payment"
+                        type="object"
+                        class="oe_stat_button"
+                        string="View Payment Requests"
+                        icon="fa-money"
+                        invisible="state != 'purchase'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="custom_count" widget="statinfo"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+
+
+
+        </field>
+    </record>
+
+    
+    
+
+    <record id="action_custom_purchase_order_market_analysis" model="ir.actions.act_window">
+        <field name="name">Market Analysis</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('purchase_type', '=', 'market_analysis')]</field>
+        <field name="context">{'purchase_type': 'market_analysis'}</field>
+    </record>
+
+
+    <!--menuitem id="menu_market_analysis_purchase_request"
+              name="Purchase Order"
+              parent="menu_purchase_request_root"
+              sequence="2"
+              action="action_custom_purchase_order_market_analysis"/-->
+
+   
+
+   
+   
+
+   
+
+
+    
+  
+    
+    
+    
+ 
+
+    
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="local_purchase_order_sequence" model="ir.sequence">
+            <field name="name">Market Analysis</field>
+            <field name="code">custom.market.analysis.sequence</field>
+            <field name="prefix">MA-%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+    </record>
+
+</odoo>

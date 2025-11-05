@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_custom_purchase_request_intial" model="ir.sequence">
+        <field name="name">Custom Request Sequence</field>
+        <field name="code">purchase.request.initial</field>
+        <field name="prefix">TC-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
